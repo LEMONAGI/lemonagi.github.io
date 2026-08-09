@@ -3,32 +3,127 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GoldTime — 스크린타임 앱 잠금, 앱 차단</title>
+  <title>YunHak Lee — iOS 앱</title>
+  <meta name="description" content="스크린타임 GoldTime, UV지수 유브이덕을 만드는 1인 iOS 개발자입니다.">
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      margin: 0;
-      background: #fffdf7;
-      color: #333;
-      text-align: center;
-      padding: 24px;
-      box-sizing: border-box;
+    :root {
+      --bg: #fffdf7;
+      --card: #ffffff;
+      --border: #ece5d5;
+      --text: #2c2a26;
+      --muted: #6d675e;
+      --shadow: 0 1px 2px rgba(60, 50, 30, .06), 0 8px 24px rgba(60, 50, 30, .07);
     }
-    h1 { font-size: 2rem; margin-bottom: 0.5rem; }
-    p { color: #666; line-height: 1.6; }
-    a.badge img { width: 160px; margin-top: 16px; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #17150f;
+        --card: #211e17;
+        --border: #332e23;
+        --text: #f2ede1;
+        --muted: #a49c8c;
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+      margin: 0;
+      padding: 64px 24px 48px;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 660px; margin: 0 auto; }
+    header { margin-bottom: 40px; }
+    header h1 { font-size: 1.6rem; margin: 0 0 6px; letter-spacing: -.02em; }
+    header p { margin: 0; color: var(--muted); }
+
+    .apps { display: grid; gap: 20px; }
+    .app {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 20px;
+      align-items: start;
+      padding: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+    .app img.icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      display: block;
+    }
+    .app h2 { font-size: 1.15rem; margin: 0 0 4px; letter-spacing: -.01em; }
+    .app .tag {
+      display: inline-block;
+      font-size: .78rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .app.uvduck .tag { background: #ffe0b8; color: #a83c08; }
+    .app.goldtime .tag { background: #ffedb8; color: #8a6100; }
+    @media (prefers-color-scheme: dark) {
+      .app.uvduck .tag { background: #4a2410; color: #ffb47a; }
+      .app.goldtime .tag { background: #423414; color: #ffd66b; }
+    }
+    .app p { margin: 0 0 16px; color: var(--muted); font-size: .95rem; }
+    .badge img { width: 132px; display: block; }
+
+    footer {
+      margin-top: 44px;
+      font-size: .85rem;
+      color: var(--muted);
+    }
+    footer a { color: inherit; }
+
+    @media (max-width: 460px) {
+      body { padding: 40px 18px 36px; }
+      .app { grid-template-columns: 1fr; gap: 14px; }
+    }
   </style>
 </head>
 <body>
-  <h1>⏳ GoldTime</h1>
-  <p>스크린타임 한도를 넘기면 앱을 잠그고,<br>사용 시간을 의식하게 만드는 iOS 앱입니다.</p>
-  <a class="badge" href="https://apps.apple.com/us/app/%EC%8A%A4%ED%81%AC%EB%A6%B0%ED%83%80%EC%9E%84-goldtime-%EC%95%B1-%EC%9E%A0%EA%B8%88-%EC%95%B1-%EC%B0%A8%EB%8B%A8/id6772543300">
-    <img src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-app-store.svg" alt="App Store에서 GoldTime 다운로드하기">
-  </a>
+  <main>
+    <header>
+      <h1>YunHak Lee</h1>
+      <p>혼자 만드는 iOS 앱입니다.</p>
+    </header>
+
+    <div class="apps">
+      <section class="app uvduck">
+        <img class="icon" src="assets/uvduck.png" alt="유브이덕 앱 아이콘" width="72" height="72">
+        <div>
+          <h2>🦆 유브이덕</h2>
+          <span class="tag">UV지수 · 자외선 위젯</span>
+          <p>지금 있는 곳의 자외선 지수만큼 오리가 탑니다. 홈 화면과 잠금화면 위젯으로 오늘의 자외선을 한눈에 확인하세요.</p>
+          <a class="badge" href="https://apps.apple.com/kr/app/id6798302173">
+            <img src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-app-store.svg" alt="App Store에서 유브이덕 다운로드하기">
+          </a>
+        </div>
+      </section>
+
+      <section class="app goldtime">
+        <img class="icon" src="assets/goldtime.png" alt="GoldTime 앱 아이콘" width="72" height="72">
+        <div>
+          <h2>⏳ GoldTime</h2>
+          <span class="tag">스크린타임 · 앱 잠금</span>
+          <p>스크린타임 한도를 넘기면 앱을 잠그고, 사용 시간을 의식하게 만듭니다.</p>
+          <a class="badge" href="https://apps.apple.com/kr/app/id6772543300">
+            <img src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-app-store.svg" alt="App Store에서 GoldTime 다운로드하기">
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      문의 <a href="mailto:greentea28@g.skku.edu">greentea28@g.skku.edu</a>
+    </footer>
+  </main>
 </body>
 </html>
